@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Attendance Tracker</title>
+    <meta name="description" content="A simple, vibrant student attendance website">
+    <!-- Google Fonts for modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header Section -->
+        <header class="glass-panel main-header">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <div>
+                        <h1>ClassTrack</h1>
+                        <p class="subtitle">Student Attendance System</p>
+                    </div>
+                </div>
+                <div class="date-container">
+                    <i class="fa-regular fa-calendar-check"></i>
+                    <span id="currentDate">Today</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dynamic Dashboard Stats -->
+        <section class="stats-grid">
+            <div class="stat-card glass-panel primary-gradient">
+                <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+                <div class="stat-details">
+                    <h3>Total Students</h3>
+                    <p id="totalStudentsCount" class="stat-number">0</p>
+                </div>
+            </div>
+            <div class="stat-card glass-panel success-gradient">
+                <div class="stat-icon"><i class="fa-solid fa-user-check"></i></div>
+                <div class="stat-details">
+                    <h3>Avg. Present</h3>
+                    <p id="averagePresent" class="stat-number">0%</p>
+                </div>
+            </div>
+            <div class="stat-card glass-panel warning-gradient">
+                <div class="stat-icon"><i class="fa-solid fa-user-xmark"></i></div>
+                <div class="stat-details">
+                    <h3>Avg. Absent</h3>
+                    <p id="averageAbsent" class="stat-number">0%</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="main-content-grid">
+            <!-- Add Student Form -->
+            <aside class="left-panel">
+                <div class="glass-panel form-panel">
+                    <h2><i class="fa-solid fa-user-plus"></i> Add Student</h2>
+                    <p class="panel-desc">Register a new student to the class roster.</p>
+
+                    <form id="addStudentForm">
+                        <div class="input-group">
+                            <label for="studentName">Full Name</label>
+                            <div class="input-wrapper">
+                                <i class="fa-regular fa-user"></i>
+                                <input type="text" id="studentName" placeholder="e.g. Jane Doe" required
+                                    autocomplete="off">
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 1rem;">
+                            <button type="submit" class="btn btn-primary btn-block">
+                                <span>Add to Roster</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                            <button type="button" id="btnCancelAdd" class="btn btn-danger btn-block"
+                                style="background: var(--danger); min-width: 120px;">
+                                <span>Cancel</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </aside>
+
+            <!-- Student List & Actions -->
+            <main class="right-panel">
+                <div class="glass-panel list-panel">
+                    <div class="panel-header">
+                        <h2><i class="fa-solid fa-clipboard-list"></i> Attendance Roster</h2>
+                        <div class="search-wrapper">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="searchStudent" placeholder="Search students...">
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="roster-table" id="rosterTable">
+                            <thead>
+                                <tr>
+                                    <th>Student Name</th>
+                                    <th>Attendance %</th>
+                                    <th><span class="badge success">Present</span> Classes</th>
+                                    <th><span class="badge danger">Absent</span> Classes</th>
+                                    <th class="text-right">Mark Today</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentList">
+                                <!-- Student Rows Injected via JS -->
+                            </tbody>
+                        </table>
+
+                        <!-- Empty State -->
+                        <div id="emptyState" class="empty-state">
+                            <div class="empty-icon">
+                                <i class="fa-solid fa-users-slash"></i>
+                            </div>
+                            <h3>No Students Found</h3>
+                            <p>Add students using the form on the left to start tracking.</p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
